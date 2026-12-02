@@ -114,8 +114,27 @@ mvn spring-boot:run   # http://localhost:8080, data in ./data/*.csv
 | GET / POST | `/api/orders` | `{"customerId": 1, "productId": 2, "quantity": 3}` |
 | GET | `/api/{customers,products,orders}/{id}` | |
 
-To check the Sonargraph rules, open `OrderDemo.sonargraph` in Sonargraph. Alternatively, use the
-zugel MCP server with `zugel.json`: copy `.mcp.json.example` to `.mcp.json` and add your activation
-code.
+To check the Sonargraph rules, open `OrderDemo.sonargraph` in Sonargraph, or use zugel (see below).
+
+## Setting up zugel
+
+zugel is an MCP server from hello2morrow that gives coding agents such as Claude Code the same
+architecture checks: it parses the sources, evaluates the `.arc` rules and reports violations and
+dependency cycles, and agents can ask it whether a dependency is allowed before writing it. See
+[First steps with zugel](https://blog.hello2morrow.com/2026/09/first-steps-with-zugel/) for how to
+get the launcher and an activation code.
+
+This repository already contains the project configuration in [`zugel.json`](zugel.json) (module,
+source root, classpath and the `.arc` file to load). To use it:
+
+1. Put `zugel-launcher.jar` into a `.mcp/` folder in the project root.
+2. Copy `.mcp.json.example` to `.mcp.json` and replace `XXXX-XXXX-XXXX-XXXX` with your activation
+   code. Both `.mcp/` and `.mcp.json` are git-ignored.
+3. Start a new Claude Code session in the project folder. It picks up the `zugel` server from
+   `.mcp.json` (approve it when asked).
+
+`zugel.json` lists the Maven compile classpath explicitly (as `~/.m2/...` paths). After changing
+dependencies in `pom.xml`, run `mvn dependency:resolve` and let the agent regenerate the file with
+zugel's `generate_config` tool.
 
 More details, including working notes for coding agents, are in [CLAUDE.md](CLAUDE.md).
