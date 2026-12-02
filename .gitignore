@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# zugel local state
+.baselines/
+.prevention.jsonl
+
+# zugel MCP setup: contains the activation key / proprietary launcher
+.mcp.json
+.mcp/

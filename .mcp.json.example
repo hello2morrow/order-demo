@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zugel": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "./.mcp/zugel-launcher.jar",
+        "XXXX-XXXX-XXXX-XXXX",
+        "--project_root",
+        "."
+      ]
+    }
+  }
+}
