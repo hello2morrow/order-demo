@@ -116,12 +116,12 @@ mvn spring-boot:run   # http://localhost:8080, data in ./data/*.csv
 
 To check the Sonargraph rules, open `OrderDemo.sonargraph` in Sonargraph, or use zugel (see below).
 
-## Setting up zugel
+## Setting up Zügel
 
 zugel is an MCP server from hello2morrow that gives coding agents such as Claude Code the same
 architecture checks: it parses the sources, evaluates the `.arc` rules and reports violations and
 dependency cycles, and agents can ask it whether a dependency is allowed before writing it. See
-[First steps with zugel](https://blog.hello2morrow.com/2026/09/first-steps-with-zugel/) for how to
+[First steps with Zügel](https://blog.hello2morrow.com/2026/09/first-steps-with-zugel/) for how to
 get the launcher and an activation code.
 
 This repository already contains the project configuration in [`zugel.json`](zugel.json) (module,
